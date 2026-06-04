@@ -499,11 +499,11 @@ SELECT
   */
   CASE
 				WHEN S_VIEW1.HISTORY_TYPE = 'UPDATE' AND S_VIEW1.source_App_Id = 1 THEN
-                COALESCE(lkup.ATTRIBUTE2,'Other') 
+                lkup.ATTRIBUTE2
                 WHEN S_VIEW1.HISTORY_TYPE = 'UPDATE' AND S_VIEW1.source_App_Id = 18 THEN
-                COALESCE(lkup_hist.ATTRIBUTE10,'Other')
+                lkup_hist.ATTRIBUTE10
                 ELSE NULL
-        END AS CHANGE_TYPE,
+        END AS CHANGE_TYPE, -- MODIFIED: do not default to 'Other' when ATTRIBUTE2 is null; use lookup attribute as-is
         S_VIEW1.DEST_ORDER_CREATION_DATE                                               	DEST_ORDER_CREATION_DATE,
         S_VIEW1.DEST_PICKUP_APPOINTMENT                                                	DEST_PICKUP_APPOINTMENT,
         CASE
